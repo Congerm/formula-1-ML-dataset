@@ -29,7 +29,7 @@ Here is a quick overview of the dataset:
 | Response variable | `yellow_flag_count` |
 | Response range | 0–84 |
 
-**Full dataset:** [`sessions_with_weather_and_yellow_flags.csv`](DATA/sessions_with_weather_and_yellow_flags.csv)
+**Full dataset:** [`sessions_complete.csv`](DATA/sessions_complete.csv)
 
 
 
@@ -41,18 +41,17 @@ Here is a quick overview of the dataset:
 
 Our source-to-cleaned-data pipeline runs end to end:
 
-1. `data_check.ipynb` pulls sessions, weather, and yellow-flag events from the
-   OpenF1 API (data from 2023 onward, collected November 2026; OpenF1 API
-   access is free) and writes raw CSVs.
-2. `DATA/data_pull/get_track_lengths.py` and `DATA/data_pull/get_track_types.py`
-   pull circuit length and track type (street vs. race) from the f1-circuits
-   reference table at aidb.si, matched against circuits seen in lap-time data.
-3. `DATA/combine_flag_on_track.py` merges the sessions/weather/flags table with
-   circuit length and type via `circuit_name_mapping.csv` and writes
+1. `Reproduce_data.ipynb` pulls sessions, weather, and yellow-flag events from the
+   OpenF1 API (data from 2023 onward; OpenF1 API access is free), aggregates them
+   per session, and drops future calendar placeholders.
+2. The final cell calls `combine_data(sessions)` from `track_data.py`, which
+   pulls the lap count of each circuit's most recent race from the OpenF1 laps
+   endpoint and lap length/track type from Wikipedia's list of F1 circuits,
+   merges them via `circuit_name_mapping.csv`, and writes
    `DATA/sessions_complete.csv`.
 
-Reproduce with `uv run python DATA/combine_flag_on_track.py` after the pull
-scripts have run (the merge prints join coverage).
+Reproduce by opening `Reproduce_data.ipynb` and running all cells (the merge
+prints join coverage).
 The cleaned output is `DATA/sessions_complete.csv` ([link](DATA/sessions_complete.csv)).
 
 ### Cleaned dataset and quality checks
@@ -156,7 +155,7 @@ Looking at the instances of flag counts per location type indicates that we have
 
 EDA plots: [`EDA.ipynb`](EDA.ipynb) — flag-count histogram, boxplots by circuit, track type, and session type, and rainfall/lap-length scatterplots.
 
-**Other data-quality checks.** We also discovered that the OpenF1 sessions endpoint returns future calendar placeholders, 139 rows (22% of the initial pull) with zero's for weather and flags, including the whole 2027 schedule. Dropping sessions whose `date_end` is after the collection date leaves 480 real sessions with no missing feature values and full coverage of the circuit length/type join. The response remains heavily right-skewed (0–44 flags per session). Evidence: [`combine_flag_on_track.py`](DATA/combine_flag_on_track.py) join output and the filtering cell in [`initial_fit.ipynb`](initial_fit.ipynb).
+**Other data-quality checks.** We also discovered that the OpenF1 sessions endpoint returns future calendar placeholders, 139 rows (22% of the initial pull) with zero's for weather and flags, including the whole 2027 schedule. Dropping sessions whose `date_end` is after the collection date leaves 480 real sessions with no missing feature values and full coverage of the circuit length/type join. The response remains heavily right-skewed (0–44 flags per session). Evidence: [`track_data.py`](track_data.py) join output and the filtering cell in [`initial_fit.ipynb`](initial_fit.ipynb).
 
 **Outlier removal.** We dropped the October 4, 2026 Sepang race. It was a real but abnormal event (rain delays, an FIA software glitch, and a red flag produced 84 yellow flags, over double the next-highest session) — leaving 479 sessions and improving the refit to RMSE 4.647, R² 0.136 ([`initial_fit.ipynb`](initial_fit.ipynb)).
 
@@ -196,3 +195,48 @@ Next we will:
 2. if gains remain small, try a Race-sessions-only model or a transformed response, and report results with cross-validation rather than a single split.
 
 3. if it still remains small, we will try to look at other data sources or features that might capture the underlying patterns better.
+
+## Checkpoint 5: Reproduction draft
+ 
+**Date:** December 3, 2026
+ 
+### Code-and-results draft
+ 
+Full pipeline and results: [`Reproduce_data.ipynb`](Reproduce_data.ipynb)
+(OpenF1 collection and dataset build), [`initial_fit.ipynb`](initial_fit.ipynb)
+(initial fit, outlier removal, refit), [`EDA.ipynb`](EDA.ipynb) (distribution
+and quality-check plots), [`track_data.py`](track_data.py) (track metadata
+pulls), and [`DATA/`](DATA) (committed CSV snapshots).
+ 
+### Main result
+ 
+A random forest predicts per-session yellow-flag counts better than a mean
+baseline but modestly: after dropping future-session placeholders (139 rows)
+and the Sepang outlier (84 flags), the model reaches **test RMSE 4.647,
+R² 0.136** vs. baseline RMSE 5.000, R² ≈ 0 on 479 sessions. Circuit identity
+(Baku indicator, importance 0.19) dominates; weather averages contribute
+little — our main finding so far is that session-level weather alone is a
+weak predictor of yellow flags.
+ 
+### Setup and run commands
+ 
+Requires `uv`. From a fresh clone:
+ 
+    git clone https://github.com/Congerm/formula-1-ML-dataset.git
+    cd formula-1-ML-dataset
+    uv sync
+    # then open Reproduce_data.ipynb and Run All (writes DATA/sessions_complete.csv)
+    # then open initial_fit.ipynb and Run All (uses committed DATA/*.csv)
+ 
+`Reproduce_data.ipynb` regenerates the full dataset end-to-end (OpenF1 API
+plus Wikipedia via `track_data.py`). The committed CSVs in `DATA/` are the
+data snapshot.
+ 
+### Known gaps
+ 
+- Evaluation is a single 75/25 split; cross-validation still to run.
+- Planned ablation (refit without circuit indicators) and added predictors
+  (driver/overtake data) not yet done.
+- Track length/type scraping depends on Wikipedia's "List of Formula One
+  circuits" table keeping its current columns (`Type`, `Last length used`).
+- The outlier is dropped by row index; should be keyed by `session_key`.
