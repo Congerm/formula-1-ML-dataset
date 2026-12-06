@@ -37,44 +37,7 @@ A histogram of the yellow-flag data shows that many observations in the data hav
 
 ![Histogram](./Images/yellow_flag_histogram.png)
 
-To ensure we had a balanced dataset we calculated value counts for the categorical variables for each circuit, and session type. There are more races than qualifiers and races, however the overall counts for each circuit is fairly balances. The results are below:
-
-| Session Type | Count   |
-| ------------ | ------- |
-| Practice     | 246     |
-| Qualifying   | 117     |
-| Race         | 116     |
-| **Total**    | **479** |
-
-| Circuit | Count |
-|---|---:|
-| Sakhir | 35 |
-| Jeddah | 20 |
-| Melbourne | 20 |
-| Baku | 20 |
-| Miami | 20 |
-| Monte Carlo | 20 |
-| Catalunya | 20 |
-| Montreal | 20 |
-| Spielberg | 20 |
-| Silverstone | 20 |
-| Hungaroring | 20 |
-| Spa-Francorchamps | 20 |
-| Zandvoort | 20 |
-| Monza | 20 |
-| Singapore | 20 |
-| Suzuka | 20 |
-| Austin | 20 |
-| Mexico City | 20 |
-| Interlagos | 20 |
-| Imola | 15 |
-| Lusail | 15 |
-| Las Vegas | 15 |
-| Yas Marina Circuit | 15 |
-| Shanghai | 15 |
-| Madring | 5 |
-| Kuala Lumpur | 4 |
-
+To ensure we had a balanced dataset we calculated value counts for the categorical variables for each circuit, and session type. There are more races than qualifiers and races, however the overall counts for each circuit is fairly balances. The tables that contain the categorical variable counts can be found here [Checkpoint 4: Evidence & Interpretation](README.md#checkpoint-4-evidence-and-interpretation).
 
 To see if there was a linear relationship between numerical values we plotted scatterplots for rainfall, and lap length. We chose these numerical values specifically because we thought they would pose as important predictors in the model. 
 
@@ -179,15 +142,23 @@ Since we fit several models and performed appropriate cross validation metrics a
 
 While results were somewhat disappointing, we are satisfied that we were able to bring an $R^2$ of 0.09 from the very first inital fit up to 0.378.
 
+## Note on Random Forest Regressor Limitations
+
+While a random forest regressor was the best options for this data set, the model does have limitatoins. Since each tree makes predictions based on splits observed during the training, the predicted output is bound between the minimum and maximum value. (See [Random Forest Regression: A Complete Guide](https://www.datacamp.com/tutorial/random-forest-regression)) This means for our data set if a new observation has a higher yellow-flag count our model will likely perform poorly is that value has never been seen before by a tree. 
+
+A random forest regressor is also more difficult to interpret. The model has a forest of trees, which combines 100+ trees decisions. Explaining why the model chose a specific output is difficult to follow with many trees. 
+
+A random forest regressor also struggles with one-hot encoded categorical features. Since our data set contain many of these types of vectors, it could explain why the model struggled to expalin a majority of the variance in the data set.
+
 ## What we learned and would do next
 
-From this project we learned the importance of model tuning, data cleaning, and overall process of implementing an machine learning model to a new dataset. Random forests are typically used as a classifer, since we had a continuous response we had to use a different method of predicting yellow-flag counts. Our data was not normal and could not be used for typical linear regression, with random forest regression we do not have to perform those linear regression assumptions on our data. Through many trees predicitons we were able to get an average estimate from 200+ trees chosen predictions. In cleaning and gathering the data we learned how to streamline a data collection process. We also learned how difficult it is to predict data that has a lot of variance. When a yellow-flag occurs so many factors are at play, the drivers, weather patterns, track difficulty, team decisions. It is hard to capture all of that variablity. If we had more time, and the capability to do so, we would have liked to predict how likely a driver is to receive a yellow flag in a race, and predict the likelihood of other more serious flags occuring in a race. Other serious flags include double yellow, red, black-and-white, ect. We would also consider using different machine learning algorithms to compare them to random forest regression. 
+From this project we learned the importance of model tuning, data cleaning, and overall workflow of implementing an machine learning model to a new dataset. Random forests are typically used as a classifer, since we had a continuous response we had to use a different method of predicting yellow-flag counts. Our data was not normal and could not be used in typical linear regression, with random forest regression we do not have to perform those linear regression assumptions on our data. Through many tree's predicitons we were able to get an average estimate from the 200+ trees chosen predictions. In cleaning and gathering the data we learned how to streamline a data collection workflow. We also learned how difficult it is to predict data that has a lot of variability. When a yellow-flag occurs so many factors are at play, the drivers, weather patterns, track difficulty, team decisions. It is hard to capture all of that variability. If we had more time, and the capability to do so, we would have liked to predict how likely a driver is to receive a yellow flag in a race, and predict the likelihood of other more serious flags occuring in a race. Other serious flags include double yellow, red, black-and-white, ect. We would also consider using different machine learning algorithms to compare them to random forest regression. 
 
 ## Reproduction, contributions, and sources
 
 [Point readers to the repository README's setup and run instructions. Briefly describe each teammate's contributions. Credit datasets, code, papers, pretrained models, and material AI assistance that shaped the project.]
 
-**README:** [README](README.md#checkpoint-5-reproduction-draft)
+**Setup and run instructions:** [Checkpoint 5: Reproduction Draft](README.md#checkpoint-5-reproduction-draft)
 
 **Team Contributions:**
 - **Data Gathering:** Bekah & Matthew
@@ -202,6 +173,21 @@ From this project we learned the importance of model tuning, data cleaning, and 
 - **Presentation Slides:** Matthew (Bekah Reviewed)
 
 **Data Sites**
+[Open F1](https://openf1.org/)
+[Wikipedia](https://en.wikipedia.org/wiki/List_of_Formula_One_circuits)
+
+**Random Forest Regressor Library:**
+[Scikit Learn](https://scikit-learn.org/stable/modules/generated/sklearn.ensemble.RandomForestRegressor.html)
+
+**Random Forest Regressor Information Guide:**
+[Random Forest Regression: A Complete Guide](https://www.datacamp.com/tutorial/random-forest-regression)
+
+[Random Forest Regression: A Complete Guide](https://www.datacamp.com/tutorial/random-forest-regression)
+
+
+
+**Use of AI in Project:**
+AI was used for code debugging, cleaning code pipelines, code organization, and information about random forest regression. AI was **not** used in modeling decisions, project selection, and project report. 
 
 
 
