@@ -171,7 +171,7 @@ The predicted versus actual scatterplot is shown below:
 
 The most 10 most important features are shown in the bar chart below:
 
-![Important Features](./images/important_features.png)
+![Important Features](./Images/important_features.png)
 
 From the important features figure we see that the most important feature is Baku circuit track indication, with rainfall, wind direction, and track temperature following. It is still uncertain whether the model is depending heavily on location. We expected rainfall and track temperature to have a higher influence. 
 
