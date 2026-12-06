@@ -1,4 +1,4 @@
-# Project Report: [Project title]
+# Project Report: Predicting Yellow-Flag Counts With Random Forests
 
 **Team:** Matthew Conger, Bekah Jensen 
 **Route:** C: build a dataset 
@@ -103,18 +103,18 @@ The GridSearchCV found that the best number of trees was 300, with a max depth o
 
 Using the best parameters we found we fit the model again and found the following results:
 
-RMSE = 5.417\
-MAE = 3.301\ 
-Test $R^2$ = 0.378\ 
-Train $R^2$ = 0.577\
+RMSE = 5.417<br>
+MAE = 3.301<br>
+Test $R^2$ = 0.378<br>
+Train $R^2$ = 0.577
 
 While the overall model overfitting issue improved the model still fails to explain the overall variance in the data and continues to have a high error rate. 
 
 To make sure our results were not over optimistic we ran a cross validation fit using k-fold with a fold of 5. The results from the cross validation were below:
 
-Average $R^2$: 0.056\
-Average RMSE: 5.040\
-Average MAE: 3.298\
+Average $R^2$: 0.056<br>
+Average RMSE: 5.040<br>
+Average MAE: 3.298<br>
 
 The results show that the model performs very poorly across the splits of unseen data.
 
@@ -133,24 +133,24 @@ The most challenging part of this project was getting the model to capture the v
 
 Using the same pipeline we used to fit the inital baseline model we fit the model using only race session type observations. Using the same best parameters found by the GridSearchCV for the baseline fit the model gave the following validation metrics:
 
-RMSE = 5.406\
-MAE = 3.235\ 
-Test $R^2$ = 0.381\ 
-Train $R^2$ = 0.893\
+RMSE = 5.406<br>
+MAE = 3.235<br>
+Test $R^2$ = 0.381<br>
+Train $R^2$ = 0.893
 
 Again, we run into model overfitting. To find the best parameters we used the GridSearchCV process again to find the best hyperparameters. The best hyperparameters were a maximum of 200 trees, no maximum depth, minimum leaves of 5, and minimum splits of 2. After running a cross validation using the best hyperparameters we calculated the following metrics:
 
-Average $R^2$: 0.09\
-Average RMSE: 5.02\
+Average $R^2$: 0.09<br>
+Average RMSE: 5.02<br>
 Average MAE: 3.35
 
 Again, from the cross validation we see that the model performs very poorly still with unseen data.
 
 A singular fit of the data results in the following metrics:
 
-RMSE = 5.417  
-MAE = 3.301  
-Test $R^2$ = 0.378 
+RMSE = 5.417<br>
+MAE = 3.301  <br>
+Test $R^2$ = 0.378 <br>
 Train $R^2$ = 0.577
 
 So, while a singular fit of the data seems like an improvement compared to the model that included all of the session types, we still cannot confidently say that the model is explaining the majority of the variance in the data and predicting accurately. However, we decided this would be our final model since it shows evidence of small improvements. 
@@ -181,8 +181,27 @@ While results were somewhat disappointing, we are satisfied that we were able to
 
 ## What we learned and would do next
 
-[What did this project teach your team about the topic, the data, or ML practice? If you had more time, what would you investigate or improve next?]
+From this project we learned the importance of model tuning, data cleaning, and overall process of implementing an machine learning model to a new dataset. Random forests are typically used as a classifer, since we had a continuous response we had to use a different method of predicting yellow-flag counts. Our data was not normal and could not be used for typical linear regression, with random forest regression we do not have to perform those linear regression assumptions on our data. Through many trees predicitons we were able to get an average estimate from 200+ trees chosen predictions. In cleaning and gathering the data we learned how to streamline a data collection process. We also learned how difficult it is to predict data that has a lot of variance. When a yellow-flag occurs so many factors are at play, the drivers, weather patterns, track difficulty, team decisions. It is hard to capture all of that variablity. If we had more time, and the capability to do so, we would have liked to predict how likely a driver is to receive a yellow flag in a race, and predict the likelihood of other more serious flags occuring in a race. Other serious flags include double yellow, red, black-and-white, ect. We would also consider using different machine learning algorithms to compare them to random forest regression. 
 
 ## Reproduction, contributions, and sources
 
 [Point readers to the repository README's setup and run instructions. Briefly describe each teammate's contributions. Credit datasets, code, papers, pretrained models, and material AI assistance that shaped the project.]
+
+**README:** [README](README.md#checkpoint-5-reproduction-draft)
+
+**Team Contributions:**
+- **Data Gathering:** Bekah & Matthew
+- **Data Cleaning:** Bekah & Matthew
+- **Data Reproduction Code:** Matthew
+- **Exploratory Data Analysis:** Bekah
+- **Initial Model Fit Code:** Matthew
+- **Model Tuning/Final Fit Code:** Bekah (Matthew Reviewed)
+- **Modeling Decisions:** Bekah & Matthew
+- **Project Instructions/README File:** Matthew & Bekah
+- **Final Project Report:** Bekah (Matthew Reviewed)
+- **Presentation Slides:** Matthew (Bekah Reviewed)
+
+**Data Sites**
+
+
+
