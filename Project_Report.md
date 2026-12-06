@@ -1,16 +1,14 @@
 # Project Report: [Project title]
 
-**Team:** [Matthew Conger, Bekah Jensen]  
-**Route:** [C: build a dataset]  
-**Repository:** [README.md]
+**Team:** Matthew Conger, Bekah Jensen 
+**Route:** C: build a dataset 
+**Repository:** [README](README.md)
 
 ## Why we chose this project
 
 Our project attempts to predict yellow-flag counts assocaiated with Formula-1 event. We chose this project becuase we have a particular interest in Formula-1 racing, furthermore, we believe that being able to predict yellow-flag occurances for an event could help in better safty precautions. Yellow-flags in Formula-1 are warning flags, they caution drivers on the track to slow down, or watch out for certain issues that arise on the track. If we could predict the number of 'warning' even may have given its location, weather, track type, or length of track, teams could notify their teams to be better prepared. The real goal is to prevent incidences before they happen such that the drivers saftey is priority. While predicting yellow-flags could seem insignificant, knowing beforehand if teams should prepare for more incidences could make a difference in the end.
 
 ## What we planned and what we did
-
-[Describe the main steps of the project in an order a reader can follow. What data did you obtain or create? What ML method or pipeline did you build and try? Explain the important choices and link to the relevant code, dataset documentation, or figures. For route A, describe the team-designed component; for B, describe both pipelines, the design change and its reason, and which submission each produced; for C, describe the dataset construction and quality checks.]
 
 1. Obtain Data From Open F1
 
@@ -20,7 +18,16 @@ The first thing we did was get data from Open-F1 site. They collect data on race
 
 After all the data was pulled we summed all the yellow-flag data for each unique session id, calculated the average weather attributes for each unique session, and then combined all these into a singular dataset. Track type and track length were appended to the final set. 
 
-The pipeline to recreate the data can be found in the following jupyter notebook, [Reproduce_data.ipynb]. Run the notebook from top to bottom to recreate the data. 
+The pipeline to recreate the data can be found in the following jupyter notebook, [Data Reproduction](Reproduce_data.ipynb). Run the notebook from top to bottom to recreate the data. 
+
+The first five rows of the dataset are below (excluding redundant location data):
+
+| Session Type | Session Name | Circuit | Year | Rainfall | Air Temp. | Humidity | Wind Speed | Pressure | Track Temp. | Wind Direction | Yellow Flags | Lap Length (km) | Laps | Total Track Length (km) | Track Type |
+|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Practice | Day 1 | Sakhir | 2023 | 0.0 | 26.83 | 21.86 | 2.11 | 1009.66 | 35.97 | 205.50 | 9 | 5.412 | 57 | 308.484 | Race |
+| Practice | Day 2 | Sakhir | 2023 | 0.0 | 26.84 | 26.08 | 2.09 | 1009.91 | 36.44 | 215.83 | 2 | 5.412 | 57 | 308.484 | Race |
+| Practice | Day 3 | Sakhir | 2023 | 0.0 | 26.64 | 42.82 | 1.15 | 1013.12 | 36.38 | 242.64 | 0 | 5.412 | 57 | 308.484 | Race |
+| Practice | Practice 1 | Sakhir | 2023 | 0.0 | 26.99 | 12.26 | 2.58 | 1017.31 | 40.48 | 300.10 | 2 | 5.412 | 57 | 308.484 | Race |
 
 3. Exploratory Data Analysis
 
@@ -96,18 +103,18 @@ The GridSearchCV found that the best number of trees was 300, with a max depth o
 
 Using the best parameters we found we fit the model again and found the following results:
 
-RMSE = 5.417  
-MAE = 3.301  
-Test $R^2$ = 0.378 
-Train $R^2$ = 0.577
+RMSE = 5.417\
+MAE = 3.301\ 
+Test $R^2$ = 0.378\ 
+Train $R^2$ = 0.577\
 
 While the overall model overfitting issue improved the model still fails to explain the overall variance in the data and continues to have a high error rate. 
 
 To make sure our results were not over optimistic we ran a cross validation fit using k-fold with a fold of 5. The results from the cross validation were below:
 
-Average R2: 0.056
-Average RMSE: 5.040
-Average MAE: 3.298
+Average $R^2$: 0.056\
+Average RMSE: 5.040\
+Average MAE: 3.298\
 
 The results show that the model performs very poorly across the splits of unseen data.
 
@@ -115,14 +122,62 @@ The plot below shows the predicted values versus true values for the model.
 
 ![Lap Length](./Images/initial_base_fit.png)
 
+The code for the process is found in [Model Evaluation](model_evaluation.ipynb).
+
 
 ## Challenges and decisions along the way
 
 [Describe the most important difficulties, surprises, or tradeoffs. What did you try in response? Did the question, scope, data, or method change? Explain why and what you learned from attempts that did not work.]
 
+The most challenging part of this project was getting the model to capture the variance in the data. Ultimately the model was not able to capture that variance accurately. After we fit the model will all the data for session type (races, qualifiers, and practices) we decided to see how the model would perform when fit on just race data. The data shows evidence of class imbalance for this class, therefore, if we are able to fit a model that improves predictions on just races it could prove just as useful. 
+
+Using the same pipeline we used to fit the inital baseline model we fit the model using only race session type observations. Using the same best parameters found by the GridSearchCV for the baseline fit the model gave the following validation metrics:
+
+RMSE = 5.406\
+MAE = 3.235\ 
+Test $R^2$ = 0.381\ 
+Train $R^2$ = 0.893\
+
+Again, we run into model overfitting. To find the best parameters we used the GridSearchCV process again to find the best hyperparameters. The best hyperparameters were a maximum of 200 trees, no maximum depth, minimum leaves of 5, and minimum splits of 2. After running a cross validation using the best hyperparameters we calculated the following metrics:
+
+Average $R^2$: 0.09\
+Average RMSE: 5.02\
+Average MAE: 3.35
+
+Again, from the cross validation we see that the model performs very poorly still with unseen data.
+
+A singular fit of the data results in the following metrics:
+
+RMSE = 5.417  
+MAE = 3.301  
+Test $R^2$ = 0.378 
+Train $R^2$ = 0.577
+
+So, while a singular fit of the data seems like an improvement compared to the model that included all of the session types, we still cannot confidently say that the model is explaining the majority of the variance in the data and predicting accurately. However, we decided this would be our final model since it shows evidence of small improvements. 
+
+Another challenge that we ran across was a major outlier affecting the results of our data. When we initially fit the model it resulted in an $R^2$ of 0.09. After taking a second look at the data we found an observation that had a yellow-flag count of 82. Most of the observations have 30 or lower flag counts. We did some research into why this particular race had a high flag count and found that the event was experiencing significant technical difficulties that day. Because this observation was abnormal, we decided to exclude it from the dataset. The results mentioned above for the initial baseline fit show the fit after that observation was excluded. 
+
+From this process we learned how difficult it is to fit a model to data like this. There are so many variables that affect the occurance of a yellow flag. 
+
+The process for the procedures mentioned above are found in [Model Evaluation](model_evaluation.ipynb). 
+
 ## Final outcomes
 
-[What did you find or produce? Give the main results with links to supporting figures, tables, examples, or saved outputs. For route B, compare the local validation and Kaggle results for both submissions and discuss whether the design change improved or degraded performance. Explain what the evidence supports, what remains uncertain, and any important failures or limitations. A negative or mixed result is welcome when you explain it carefully.]
+As mentioned above the model we chose was Race only data with the parameters that GridSearchCV found. 
+
+The predicted versus actual scatterplot is shown below:
+
+![Fitted VS Actual](./Images/race_only_fit.png)
+
+The most 10 most important features are shown in the bar chart below:
+
+![Important Features](./images/important_features.png)
+
+From the important features figure we see that the most important feature is Baku circuit track indication, with rainfall, wind direction, and track temperature following. It is still uncertain whether the model is depending heavily on location. We expected rainfall and track temperature to have a higher influence. 
+
+Since we fit several models and performed appropriate cross validation metrics and GridSearchCV methods, we do believe that additional data or a different data set could produce different results, however, we do not think that any of the models perform well at predicting yellow-flag counts based on the features in the data set. There are limitations to how accurately we can predict yellow-flag occurances, it depends on driver actions, car types, car incidences ect. We would have preferred to predict if a specific driver is more likely to receive a yellow flag over another driver, however, after pulling the data we found that while the API has a section for driver ID, all of the IDs for that flag were not recorded. Since we wanted to predict something with yellow-flag data we found creating the data set used in the model evaluations was the best route. 
+
+While results were somewhat disappointing, we are satisfied that we were able to bring an $R^2$ of 0.09 from the very first inital fit up to 0.378.
 
 ## What we learned and would do next
 
