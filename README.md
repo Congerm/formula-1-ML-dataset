@@ -227,10 +227,14 @@ Requires `uv`. From a fresh clone:
     uv sync
     # then open Reproduce_data.ipynb and Run All (writes DATA/sessions_complete.csv)
     # then open initial_fit.ipynb and Run All (uses committed DATA/*.csv)
+    # then open model_evaluation.ipynb and Run All (uses committed DATA/*csv)
  
 `Reproduce_data.ipynb` regenerates the full dataset end-to-end (OpenF1 API
 plus Wikipedia via `track_data.py`). The committed CSVs in `DATA/` are the
 data snapshot.
+
+`model_evaluation.ipynb` is the full modeling process including cross validation and GridSearchCV processes. 
+Run the whole notebook to see the whole process. 
  
 ### Known gaps
  
