@@ -6,7 +6,11 @@
 
 ## Why we chose this project
 
-Our project attempts to predict yellow-flag counts assocaiated with Formula-1 event. We chose this project becuase we have a particular interest in Formula-1 racing, furthermore, we believe that being able to predict yellow-flag occurances for an event could help in better safty precautions. Yellow-flags in Formula-1 are warning flags, they caution drivers on the track to slow down, or watch out for certain issues that arise on the track. If we could predict the number of 'warning' even may have given its location, weather, track type, or length of track, teams could notify their teams to be better prepared. The real goal is to prevent incidences before they happen such that the drivers saftey is priority. While predicting yellow-flags could seem insignificant, knowing beforehand if teams should prepare for more incidences could make a difference in the end.
+Our project attempts to predict the number of yellow flags associated with a Formula 1 event. We chose this project because we both have a strong interest in Formula 1 racing and wanted to explore whether race conditions could be used to predict safety-related incidents.
+
+In Formula 1, yellow flags are warning signals that alert drivers to hazards on the track and require them to slow down and proceed with caution. If we could predict the number of warning events based on factors such as location, weather conditions, track type, or track length, teams could potentially prepare for higher-risk races more effectively.
+
+The ultimate goal is driver safety. While predicting yellow-flag counts may seem like a small problem, understanding which events are more likely to experience incidents could help teams and organizers take additional precautions. Even small improvements in preparation could make a meaningful difference over the course of a racing season.
 
 ## What we planned and what we did
 
@@ -47,7 +51,11 @@ To see if there was a linear relationship between numerical values we plotted sc
 
 4. Initial Model Thoughts 
 
-Since the data does not appear linear, and it is not normal linear regression is not an option. We decided to explore the idea of using a random forest regessor model. A random forest regressor is the best option for this dataset because they are known to have a lower chance of overfitting, and it can capture nonlinear relationships. We also can see from the EDA that there is a lot of noise and a few outliers, random forest regressors are resilient. Since our data set fits a lot of those assumptions we felt that using the advantage of many decision tree's predicitons and averaging their predictions would give the best results.
+Because the relationships in the data did not appear linear and the response variable was highly skewed, we decided that traditional linear regression was not the best choice for this problem. Instead, we explored using a Random Forest Regressor.
+
+We chose Random Forest because it can capture nonlinear relationships, is generally resistant to overfitting compared to a single decision tree, and tends to handle noisy data well. Our exploratory analysis suggested that the dataset contained substantial variability as well as several potential outliers, making Random Forest an appealing option.
+
+By combining the predictions of many decision trees, the model can identify complex relationships that may not be captured by simpler approaches. Based on these characteristics, we felt it was a strong candidate for predicting yellow-flag counts.
 
 5. Inital Model Fit
 
@@ -90,9 +98,7 @@ The code for the process is found in [Model Evaluation](model_evaluation.ipynb).
 
 ## Challenges and decisions along the way
 
-[Describe the most important difficulties, surprises, or tradeoffs. What did you try in response? Did the question, scope, data, or method change? Explain why and what you learned from attempts that did not work.]
-
-The most challenging part of this project was getting the model to capture the variance in the data. Ultimately the model was not able to capture that variance accurately. After we fit the model will all the data for session type (races, qualifiers, and practices) we decided to see how the model would perform when fit on just race data. The data shows evidence of class imbalance for this class, therefore, if we are able to fit a model that improves predictions on just races it could prove just as useful. 
+The most challenging part of this project was getting the model to capture the variance in the data. Ultimately the model was not able to capture that variance accurately. After we fit the model with all the data for session type (races, qualifiers, and practices), we decided to see how the model would perform when fit on just race data. The data shows evidence of class imbalance for this feature, therefore, if we are able to fit a model that improves predictions on just races it could prove just as useful. 
 
 Using the same pipeline we used to fit the inital baseline model we fit the model using only race session type observations. Using the same best parameters found by the GridSearchCV for the baseline fit the model gave the following validation metrics:
 
@@ -101,13 +107,13 @@ MAE = 3.235<br>
 Test $R^2$ = 0.381<br>
 Train $R^2$ = 0.893
 
-Again, we run into model overfitting. To find the best parameters we used the GridSearchCV process again to find the best hyperparameters. The best hyperparameters were a maximum of 200 trees, no maximum depth, minimum leaves of 5, and minimum splits of 2. After running a cross validation using the best hyperparameters we calculated the following metrics:
+Again, we ran into model overfitting. To find the best parameters we used the GridSearchCV process again to find the best hyperparameters. The best hyperparameters were a maximum of 200 trees, no maximum depth, minimum leaves of 5, and minimum splits of 2. After running a cross validation using the best hyperparameters we calculated the following metrics:
 
 Average $R^2$: 0.09<br>
 Average RMSE: 5.02<br>
 Average MAE: 3.35
 
-Again, from the cross validation we see that the model performs very poorly still with unseen data.
+Again, from the cross validation we see that the model performed very poorly with unseen data.
 
 A singular fit of the data results in the following metrics:
 
@@ -120,7 +126,7 @@ So, while a singular fit of the data seems like an improvement compared to the m
 
 Another challenge that we ran across was a major outlier affecting the results of our data. When we initially fit the model it resulted in an $R^2$ of 0.09. After taking a second look at the data we found an observation that had a yellow-flag count of 82. Most of the observations have 30 or lower flag counts. We did some research into why this particular race had a high flag count and found that the event was experiencing significant technical difficulties that day. Because this observation was abnormal, we decided to exclude it from the dataset. The results mentioned above for the initial baseline fit show the fit after that observation was excluded. 
 
-From this process we learned how difficult it is to fit a model to data like this. There are so many variables that affect the occurance of a yellow flag. 
+One of the biggest lessons from this project was that collecting more data is not always enough to build a strong predictive model. Even though we gathered weather, track, and location variables, many of the factors that contribute to yellow flags are difficult to measure. Driver decisions, vehicle reliability, race strategy, and unexpected incidents all introduce variability that may not be captured in the available data. As a result, we learned that model performance is often limited by the information available rather than the algorithm itself.
 
 The process for the procedures mentioned above are found in [Model Evaluation](model_evaluation.ipynb). 
 
@@ -140,23 +146,23 @@ From the important features figure we see that the most important feature is Bak
 
 Since we fit several models and performed appropriate cross validation metrics and GridSearchCV methods, we do believe that additional data or a different data set could produce different results, however, we do not think that any of the models perform well at predicting yellow-flag counts based on the features in the data set. There are limitations to how accurately we can predict yellow-flag occurances, it depends on driver actions, car types, car incidences ect. We would have preferred to predict if a specific driver is more likely to receive a yellow flag over another driver, however, after pulling the data we found that while the API has a section for driver ID, all of the IDs for that flag were not recorded. Since we wanted to predict something with yellow-flag data we found creating the data set used in the model evaluations was the best route. 
 
-While results were somewhat disappointing, we are satisfied that we were able to bring an $R^2$ of 0.09 from the very first inital fit up to 0.378.
+Although the final model did not achieve the predictive performance we initially hoped for, we were able to learn about the challenges of modeling yellow-flag occurances. We are satisfied that we were able to bring an $R^2$ of 0.09 from the very first inital fit up to 0.378.
 
 ## Note on Random Forest Regressor Limitations
 
-While a random forest regressor was the best options for this data set, the model does have limitatoins. Since each tree makes predictions based on splits observed during the training, the predicted output is bound between the minimum and maximum value. (See [Random Forest Regression: A Complete Guide](https://www.datacamp.com/tutorial/random-forest-regression)) This means for our data set if a new observation has a higher yellow-flag count our model will likely perform poorly is that value has never been seen before by a tree. 
+While a Random Forest Regressor appeared to be an appropriate choice for this dataset, it does have several limitations. Since each tree makes predictions based on splits observed during the training, the predicted output is bound between the minimum and maximum value. (See [Random Forest Regression: A Complete Guide](https://www.datacamp.com/tutorial/random-forest-regression)) This means for our data set if a new observation has a higher yellow-flag count our model will likely perform poorly is that value has never been seen before by a tree. 
 
-A random forest regressor is also more difficult to interpret. The model has a forest of trees, which combines 100+ trees decisions. Explaining why the model chose a specific output is difficult to follow with many trees. 
+A random forest regressor is also more difficult to interpret. The model combines the decisions of hundreds of individual trees, making it difficult to explain exactly why a specific prediction was produced. Explaining why the model chose a specific output is difficult to follow with many trees. 
 
-A random forest regressor also struggles with one-hot encoded categorical features. Since our data set contain many of these types of vectors, it could explain why the model struggled to expalin a majority of the variance in the data set.
+Another limitation is that the model may place heavy importance on specific circuits or categories when the dataset is relatively small. This can make it difficult to determine whether the model is learning meaningful patterns or simply memorizing characteristics of certain tracks.
 
 ## What we learned and would do next
 
-From this project we learned the importance of model tuning, data cleaning, and overall workflow of implementing an machine learning model to a new dataset. Random forests are typically used as a classifer, since we had a continuous response we had to use a different method of predicting yellow-flag counts. Our data was not normal and could not be used in typical linear regression, with random forest regression we do not have to perform those linear regression assumptions on our data. Through many tree's predicitons we were able to get an average estimate from the 200+ trees chosen predictions. In cleaning and gathering the data we learned how to streamline a data collection workflow. We also learned how difficult it is to predict data that has a lot of variability. When a yellow-flag occurs so many factors are at play, the drivers, weather patterns, track difficulty, team decisions. It is hard to capture all of that variability. If we had more time, and the capability to do so, we would have liked to predict how likely a driver is to receive a yellow flag in a race, and predict the likelihood of other more serious flags occuring in a race. Other serious flags include double yellow, red, black-and-white, ect. We would also consider using different machine learning algorithms to compare them to random forest regression. 
+From this project we learned the importance of model tuning, data cleaning, and overall workflow of implementing an machine learning model to a new dataset. Our data was not normal and could not be used in typical linear regression, with random forest regression we do not have to check linear regression assumptions on our data. Through many tree's predicitons we were able to get an average estimate from the 200+ trees chosen predictions. In cleaning and gathering the data we learned how to streamline a data collection workflow. We also learned how difficult it is to predict data that has a lot of variability. When a yellow-flag occurs so many factors are at play, the drivers, weather patterns, track difficulty, team decisions. It is hard to capture all of that variability. 
+
+If we had more time, and the capability to do so, we would have liked to predict how likely a driver is to receive a yellow flag in a race, and predict the likelihood of other more serious flags occuring in a race. Other serious flags include double yellow, red, black-and-white, ect. We would also consider using different machine learning algorithms to compare them to random forest regression. 
 
 ## Reproduction, contributions, and sources
-
-[Point readers to the repository README's setup and run instructions. Briefly describe each teammate's contributions. Credit datasets, code, papers, pretrained models, and material AI assistance that shaped the project.]
 
 **Setup and run instructions:** [Checkpoint 5: Reproduction Draft](README.md#checkpoint-5-reproduction-draft)
 
