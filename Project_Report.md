@@ -14,11 +14,11 @@ The ultimate goal is driver safety. While predicting yellow-flag counts may seem
 
 ## What we planned and what we did
 
-1. Obtain Data From Open F1
+**1. Obtain Data From Open F1**
 
 The first thing we did was get data from Open-F1 site. They collect data on races and allow users to pull data from the site using an API. The API is open to the public and requires no key. From the site we obtained session data which includes unique session ids and location information for each event, weather data for each event, and yellow-flag occurances. Track length and track type were scraped from an online source.
 
-2. Clean and Combine Data
+**2. Clean and Combine Data**
 
 After all the data was pulled we summed all the yellow-flag data for each unique session id, calculated the average weather attributes for each unique session, and then combined all these into a singular dataset. Track type and track length were appended to the final set. 
 
@@ -33,7 +33,7 @@ The first five rows of the dataset are below (excluding redundant location data)
 | Practice | Day 3 | Sakhir | 2023 | 0.0 | 26.64 | 42.82 | 1.15 | 1013.12 | 36.38 | 242.64 | 0 | 5.412 | 57 | 308.484 | Race |
 | Practice | Practice 1 | Sakhir | 2023 | 0.0 | 26.99 | 12.26 | 2.58 | 1017.31 | 40.48 | 300.10 | 2 | 5.412 | 57 | 308.484 | Race |
 
-3. Exploratory Data Analysis
+**3. Exploratory Data Analysis**
 
 After gathering the data and cleaning, we did an exploratory data analysis to get an idea of what the data looks like.
 
@@ -49,7 +49,7 @@ To see if there was a linear relationship between numerical values we plotted sc
 
 ![Lap Length](./Images/lap_len.png)
 
-4. Initial Model Thoughts 
+**4. Initial Model Thoughts**
 
 Because the relationships in the data did not appear linear and the response variable was highly skewed, we decided that traditional linear regression was not the best choice for this problem. Instead, we explored using a Random Forest Regressor.
 
@@ -57,7 +57,7 @@ We chose Random Forest because it can capture nonlinear relationships, is genera
 
 By combining the predictions of many decision trees, the model can identify complex relationships that may not be captured by simpler approaches. Based on these characteristics, we felt it was a strong candidate for predicting yellow-flag counts.
 
-5. Inital Model Fit
+**5. Inital Model Fit**
 
 Since we have a mix of numerical and categorical features we onehotencoded the categorical features using our preprocessing pipeline. No other preprocessing was done to the data besides onehotencoding. 
 
