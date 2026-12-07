@@ -3,10 +3,10 @@ This is a project for a statistics machine learning course. A collaboration betw
 
 ## Quick Links
 
-[Set up Instructions](#setup-and-run-commands)
-[Project Report](#final-project-report)
-[EDA Code](EDA.ipynb)
-[Modeling Process Code](model_evaluation.ipynb)
+[Set up Instructions](#setup-and-run-commands)<br>
+[Project Report](#final-project-report)<br>
+[EDA Code](EDA.ipynb)<br>
+[Modeling Process Code](model_evaluation.ipynb)<br>
 [Data Reproduction Code](Reproduce_data.ipynb)
 
 
