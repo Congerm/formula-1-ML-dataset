@@ -188,8 +188,6 @@ If we had more time, and the capability to do so, we would have liked to predict
 **Random Forest Regressor Information Guide:**
 [Random Forest Regression: A Complete Guide](https://www.datacamp.com/tutorial/random-forest-regression)
 
-[Random Forest Regression: A Complete Guide](https://www.datacamp.com/tutorial/random-forest-regression)
-
 
 
 **Use of AI in Project:**
