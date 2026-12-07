@@ -1,6 +1,15 @@
 # formula-1-ML-dataset
 This is a project for a statistics machine learning course. A collaboration between Bekah Jensen and Matthew Conger.
 
+## Quick Links
+
+[Set up Instructions](#setup-and-run-commands)
+[Project Report](#final-project-report)
+[EDA Code](EDA.ipynb)
+[Modeling Process Code](model_evaluation.ipynb)
+[Data Reproduction Code](Reproduce_data.ipynb)
+
+
 ## Checkpoint 1: Project proposal summary
 
 **Date:** October 27, 2026
@@ -219,6 +228,8 @@ little — our main finding so far is that session-level weather alone is a
 weak predictor of yellow flags.
  
 ### Setup and run commands
+
+**NOTE ON DATA REPRODUCTION:** Open-F1 does not allow data pull during a race, if the code fails it is likely because there is a scheduled race. 
  
 Requires `uv`. From a fresh clone:
  
@@ -244,3 +255,6 @@ Run the whole notebook to see the whole process.
 - Track length/type scraping depends on Wikipedia's "List of Formula One
   circuits" table keeping its current columns (`Type`, `Last length used`).
 - The outlier is dropped by row index; should be keyed by `session_key`.
+
+## Final Project Report
+ Please see [Project Report](Project_Report.md) for a complete explaination of the project from start to finish.
