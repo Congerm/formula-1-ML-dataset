@@ -1,7 +1,7 @@
 # Project Report: Predicting Yellow-Flag Counts With Random Forests
 
-**Team:** Matthew Conger, Bekah Jensen 
-**Route:** C: build a dataset 
+**Team:** Matthew Conger, Bekah Jensen<br>
+**Route:** C: build a dataset<br>
 **Repository:** [README](README.md)
 
 ## Why we chose this project
