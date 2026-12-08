@@ -26,12 +26,12 @@ The pipeline to recreate the data can be found in the following jupyter notebook
 
 The first five rows of the dataset are below (excluding redundant location data):
 
-| Session Type | Session Name | Circuit | Year | Rainfall | Air Temp. | Humidity | Wind Speed | Pressure | Track Temp. | Wind Direction | Yellow Flags | Lap Length (km) | Laps | Total Track Length (km) | Track Type |
-|---|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
-| Practice | Day 1 | Sakhir | 2023 | 0.0 | 26.83 | 21.86 | 2.11 | 1009.66 | 35.97 | 205.50 | 9 | 5.412 | 57 | 308.484 | Race |
-| Practice | Day 2 | Sakhir | 2023 | 0.0 | 26.84 | 26.08 | 2.09 | 1009.91 | 36.44 | 215.83 | 2 | 5.412 | 57 | 308.484 | Race |
-| Practice | Day 3 | Sakhir | 2023 | 0.0 | 26.64 | 42.82 | 1.15 | 1013.12 | 36.38 | 242.64 | 0 | 5.412 | 57 | 308.484 | Race |
-| Practice | Practice 1 | Sakhir | 2023 | 0.0 | 26.99 | 12.26 | 2.58 | 1017.31 | 40.48 | 300.10 | 2 | 5.412 | 57 | 308.484 | Race |
+| Session Type | Circuit | Year | Rainfall | Air Temp. | Humidity | Wind Speed | Pressure | Track Temp. | Wind Direction | Yellow Flags | Lap Length (km) | Laps | Total Track Length (km) | Track Type |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| Practice | Sakhir | 2023 | 0.0 | 26.83 | 21.86 | 2.11 | 1009.66 | 35.97 | 205.50 | 9 | 5.412 | 57 | 308.484 | Race |
+| Practice | Sakhir | 2023 | 0.0 | 26.84 | 26.08 | 2.09 | 1009.91 | 36.44 | 215.83 | 2 | 5.412 | 57 | 308.484 | Race |
+| Practice | Sakhir | 2023 | 0.0 | 26.64 | 42.82 | 1.15 | 1013.12 | 36.38 | 242.64 | 0 | 5.412 | 57 | 308.484 | Race |
+| Practice | Sakhir | 2023 | 0.0 | 26.99 | 12.26 | 2.58 | 1017.31 | 40.48 | 300.10 | 2 | 5.412 | 57 | 308.484 | Race |
 
 **3. Exploratory Data Analysis**
 
@@ -187,8 +187,6 @@ If we had more time, and the capability to do so, we would have liked to predict
 
 **Random Forest Regressor Information Guide:**
 [Random Forest Regression: A Complete Guide](https://www.datacamp.com/tutorial/random-forest-regression)
-
-
 
 **Use of AI in Project:**
 AI was used for code debugging, cleaning code pipelines, code organization, and information about random forest regression. AI was **not** used in modeling decisions, project selection, and project report. 
