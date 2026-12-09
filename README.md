@@ -32,7 +32,7 @@ flags, and circuit identity dominates feature importance.
 
 Our project will use Formula 1 data from the OpenF1 API to investigate whether weather conditions, vehicle and driver statistics, overtakes, and race position can help predict the number of yellow flags associated with a race event. Each observation will represent a race event.
 
-We will build a reproducible dataset and machine-learning pipeline by collecting, cleaning, and combining relevant OpenF1 data. Descision Trees will serve as the reference model. We will evaluate our model with cross-validation.
+We will build a reproducible dataset and machine-learning pipeline by collecting, cleaning, and combining relevant OpenF1 data. Decision Trees will serve as the reference model. We will evaluate our model with cross-validation.
 
 The project will be reproducible through an ingestion Jupyter notebook that documents data collection and transformation. The main risks are incomplete or imperfect API data, too many potential predictors, and computational limits. If necessary, we will reduce the number of predictors or focus on a smaller scope.
 
@@ -185,7 +185,7 @@ EDA plots: [`EDA.ipynb`](EDA.ipynb) — flag-count histogram, boxplots by circui
 **Outlier removal.** We dropped the October 4, 2026 Sepang race. It was a real but abnormal event (rain delays, an FIA software glitch, and a red flag produced 84 yellow flags, over double the next-highest session) — leaving 479 sessions and improving the refit to RMSE 4.647, R² 0.136 ([`initial_fit.ipynb`](initial_fit.ipynb)).
 
 
-### What the Inital Fit Says
+### What the Initial Fit Says
 Our initial fit of the data using the following predictors:
 - Rainfall
 - Air Temperature
@@ -197,11 +197,11 @@ Our initial fit of the data using the following predictors:
 - Lap Length (km)
 - Laps
 - Total Track Length
-- Circut Name
+- Circuit Name
 - Session Type
 - Track Type
 
-Gave an RMSE value of 8.43, and an $R^2$ of 0.096. These values indicate that the inital model fit performs poorly. In seeking out to predict the number of yellow flag instances that will ocurr in a given Formula-1 event, our model is about 8-9 flag estimates off from the true flag value. Considering the research question, this initial model needs to be altered. 
+Gave an RMSE value of 8.43, and an $R^2$ of 0.096. These values indicate that the initial model fit performs poorly. In seeking out to predict the number of yellow flag instances that will occur in a given Formula-1 event, our model is about 8-9 flag estimates off from the true flag value. Considering the research question, this initial model needs to be altered. 
 
 Code and output: [`initial_fit.ipynb`](initial_fit.ipynb).
 
@@ -254,7 +254,7 @@ Requires `uv`. From a fresh clone:
     uv sync
     # then open Reproduce_data.ipynb and Run All (writes DATA/sessions_complete.csv)
     # then open initial_fit.ipynb and Run All (uses committed DATA/*.csv)
-    # then open model_evaluation.ipynb and Run All (uses committed DATA/*csv)
+    # then open model_evaluation.ipynb and Run All (uses committed DATA/*.csv)
  
 `Reproduce_data.ipynb` regenerates the full dataset end-to-end (OpenF1 API
 plus Wikipedia via `track_data.py`). The committed CSVs in `DATA/` are the
@@ -273,4 +273,4 @@ Run the whole notebook to see the whole process.
 - The outlier is dropped by row index; should be keyed by `session_key`.
 
 ## Final Project Report
- Please see [Project Report](Project_Report.md) for a complete explaination of the project from start to finish.
+ Please see [Project Report](Project_Report.md) for a complete explanation of the project from start to finish.
