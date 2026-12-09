@@ -20,7 +20,7 @@ flags, and circuit identity dominates feature importance.
 
 [Set up Instructions](#setup-and-run-commands)<br>
 [Project Report](Project_Report.md)<br>
-[PDF Presentation](Presentations.pdf)<br>
+[PDF Presentation](Presentation.pdf)<br>
 [EDA Code](EDA.ipynb)<br>
 [Modeling Process Code](model_evaluation.ipynb)<br>
 [Data Reproduction Code](Reproduce_data.ipynb)
