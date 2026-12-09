@@ -4,7 +4,7 @@ This is a project for a statistics machine learning course. A collaboration betw
 ## Quick Links
 
 [Set up Instructions](#setup-and-run-commands)<br>
-[Project Report](#final-project-report)<br>
+[Project Report](Project_Report.md)<br>
 [EDA Code](EDA.ipynb)<br>
 [Modeling Process Code](model_evaluation.ipynb)<br>
 [Data Reproduction Code](Reproduce_data.ipynb)
