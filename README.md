@@ -1,5 +1,20 @@
 # formula-1-ML-dataset
-This is a project for a statistics machine learning course. A collaboration between Bekah Jensen and Matthew Conger.
+
+## Project summary
+
+**Question:** Can per-session conditions such as weather, track characteristics,
+circuit, and session type predict the number of yellow flags in a
+Formula 1 event?
+
+**What we built (Route C):** A reproducible session-level dataset combining
+OpenF1 sessions, per-session weather averages, yellow-flag counts, and
+circuit metadata. `Reproduce_data.ipynb` rebuilds it end-to-end into
+`DATA/sessions_complete.csv` As of Dec 2026 ~495 sessions, 2023-present.
+
+**Main finding:** A tuned random forest beats a mean baseline on a single
+split, but cross-validation shows it explains only a small share of
+variance. Session-level conditions alone are weak predictors of yellow
+flags, and circuit identity dominates feature importance.
 
 ## Quick Links
 
